@@ -31,6 +31,19 @@
 $ pnpm install
 ```
 
+## Product catalog
+
+Set `DATABASE_URL`, sync the schema for a local development database, then
+seed or re-seed the storefront catalog with:
+
+```bash
+pnpm exec prisma db push
+pnpm seed:products
+```
+
+The active catalog is available from `GET /products` (the API listens on port
+`4001` by default).
+
 ## Compile and run the project
 
 ```bash

@@ -12,7 +12,7 @@ async function bootstrap() {
             'Idempotency-Key',
         ],
     });
-    await app.listen(process.env.PORT ?? 4001);
+    await app.listen(process.env.PORT ?? 4000);
 }
 await bootstrap();
 //# sourceMappingURL=main.js.map
