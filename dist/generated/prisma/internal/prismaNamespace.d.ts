@@ -872,6 +872,8 @@ export declare const PaymentAttemptScalarFieldEnum: {
     readonly paymentId: "paymentId";
     readonly provider: "provider";
     readonly attemptNumber: "attemptNumber";
+    readonly amountMinor: "amountMinor";
+    readonly currency: "currency";
     readonly status: "status";
     readonly idempotencyKey: "idempotencyKey";
     readonly requestFingerprint: "requestFingerprint";

@@ -42,7 +42,7 @@ pnpm seed:products
 ```
 
 The active catalog is available from `GET /api/v1/products`, with product
-details at `GET /api/v1/products/:slug` (the API listens on port `4001` by
+details at `GET /api/v1/products/:slug` (the API listens on port `4000` by
 default).
 
 Create a pending order with `POST /api/v1/orders` using product IDs and

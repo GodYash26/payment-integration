@@ -13,8 +13,8 @@ export class StripeProvider {
     }
 
     //   create checkout session
-    async createCheckoutSession(params: stripe.Checkout.SessionCreateParams): Promise<stripe.Checkout.Session> {
-        return this.stripeClient.checkout.sessions.create(params);
+    async createCheckoutSession(params: stripe.Checkout.SessionCreateParams, idempotencyKey: string): Promise<stripe.Checkout.Session> {
+        return this.stripeClient.checkout.sessions.create(params, { idempotencyKey });
     }
 
     // retrieve checkout session

@@ -204,6 +204,9 @@ model PaymentAttempt {
   provider      String @db.VarChar(24)
   attemptNumber Int
 
+  amountMinor Int
+  currency    String @db.VarChar(3)
+
   status PaymentAttemptStatus @default(CREATED)
 
   idempotencyKey     String  @unique @db.VarChar(255)

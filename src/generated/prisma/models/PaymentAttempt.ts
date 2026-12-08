@@ -28,10 +28,12 @@ export type AggregatePaymentAttempt = {
 
 export type PaymentAttemptAvgAggregateOutputType = {
   attemptNumber: number | null
+  amountMinor: number | null
 }
 
 export type PaymentAttemptSumAggregateOutputType = {
   attemptNumber: number | null
+  amountMinor: number | null
 }
 
 export type PaymentAttemptMinAggregateOutputType = {
@@ -39,6 +41,8 @@ export type PaymentAttemptMinAggregateOutputType = {
   paymentId: string | null
   provider: string | null
   attemptNumber: number | null
+  amountMinor: number | null
+  currency: string | null
   status: $Enums.PaymentAttemptStatus | null
   idempotencyKey: string | null
   requestFingerprint: string | null
@@ -60,6 +64,8 @@ export type PaymentAttemptMaxAggregateOutputType = {
   paymentId: string | null
   provider: string | null
   attemptNumber: number | null
+  amountMinor: number | null
+  currency: string | null
   status: $Enums.PaymentAttemptStatus | null
   idempotencyKey: string | null
   requestFingerprint: string | null
@@ -81,6 +87,8 @@ export type PaymentAttemptCountAggregateOutputType = {
   paymentId: number
   provider: number
   attemptNumber: number
+  amountMinor: number
+  currency: number
   status: number
   idempotencyKey: number
   requestFingerprint: number
@@ -101,10 +109,12 @@ export type PaymentAttemptCountAggregateOutputType = {
 
 export type PaymentAttemptAvgAggregateInputType = {
   attemptNumber?: true
+  amountMinor?: true
 }
 
 export type PaymentAttemptSumAggregateInputType = {
   attemptNumber?: true
+  amountMinor?: true
 }
 
 export type PaymentAttemptMinAggregateInputType = {
@@ -112,6 +122,8 @@ export type PaymentAttemptMinAggregateInputType = {
   paymentId?: true
   provider?: true
   attemptNumber?: true
+  amountMinor?: true
+  currency?: true
   status?: true
   idempotencyKey?: true
   requestFingerprint?: true
@@ -133,6 +145,8 @@ export type PaymentAttemptMaxAggregateInputType = {
   paymentId?: true
   provider?: true
   attemptNumber?: true
+  amountMinor?: true
+  currency?: true
   status?: true
   idempotencyKey?: true
   requestFingerprint?: true
@@ -154,6 +168,8 @@ export type PaymentAttemptCountAggregateInputType = {
   paymentId?: true
   provider?: true
   attemptNumber?: true
+  amountMinor?: true
+  currency?: true
   status?: true
   idempotencyKey?: true
   requestFingerprint?: true
@@ -262,6 +278,8 @@ export type PaymentAttemptGroupByOutputType = {
   paymentId: string
   provider: string
   attemptNumber: number
+  amountMinor: number
+  currency: string
   status: $Enums.PaymentAttemptStatus
   idempotencyKey: string
   requestFingerprint: string | null
@@ -306,6 +324,8 @@ export type PaymentAttemptWhereInput = {
   paymentId?: Prisma.StringFilter<"PaymentAttempt"> | string
   provider?: Prisma.StringFilter<"PaymentAttempt"> | string
   attemptNumber?: Prisma.IntFilter<"PaymentAttempt"> | number
+  amountMinor?: Prisma.IntFilter<"PaymentAttempt"> | number
+  currency?: Prisma.StringFilter<"PaymentAttempt"> | string
   status?: Prisma.EnumPaymentAttemptStatusFilter<"PaymentAttempt"> | $Enums.PaymentAttemptStatus
   idempotencyKey?: Prisma.StringFilter<"PaymentAttempt"> | string
   requestFingerprint?: Prisma.StringNullableFilter<"PaymentAttempt"> | string | null
@@ -331,6 +351,8 @@ export type PaymentAttemptOrderByWithRelationInput = {
   paymentId?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   attemptNumber?: Prisma.SortOrder
+  amountMinor?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   requestFingerprint?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -364,6 +386,8 @@ export type PaymentAttemptWhereUniqueInput = Prisma.AtLeast<{
   paymentId?: Prisma.StringFilter<"PaymentAttempt"> | string
   provider?: Prisma.StringFilter<"PaymentAttempt"> | string
   attemptNumber?: Prisma.IntFilter<"PaymentAttempt"> | number
+  amountMinor?: Prisma.IntFilter<"PaymentAttempt"> | number
+  currency?: Prisma.StringFilter<"PaymentAttempt"> | string
   status?: Prisma.EnumPaymentAttemptStatusFilter<"PaymentAttempt"> | $Enums.PaymentAttemptStatus
   requestFingerprint?: Prisma.StringNullableFilter<"PaymentAttempt"> | string | null
   providerReference?: Prisma.StringNullableFilter<"PaymentAttempt"> | string | null
@@ -388,6 +412,8 @@ export type PaymentAttemptOrderByWithAggregationInput = {
   paymentId?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   attemptNumber?: Prisma.SortOrder
+  amountMinor?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   requestFingerprint?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -417,6 +443,8 @@ export type PaymentAttemptScalarWhereWithAggregatesInput = {
   paymentId?: Prisma.StringWithAggregatesFilter<"PaymentAttempt"> | string
   provider?: Prisma.StringWithAggregatesFilter<"PaymentAttempt"> | string
   attemptNumber?: Prisma.IntWithAggregatesFilter<"PaymentAttempt"> | number
+  amountMinor?: Prisma.IntWithAggregatesFilter<"PaymentAttempt"> | number
+  currency?: Prisma.StringWithAggregatesFilter<"PaymentAttempt"> | string
   status?: Prisma.EnumPaymentAttemptStatusWithAggregatesFilter<"PaymentAttempt"> | $Enums.PaymentAttemptStatus
   idempotencyKey?: Prisma.StringWithAggregatesFilter<"PaymentAttempt"> | string
   requestFingerprint?: Prisma.StringNullableWithAggregatesFilter<"PaymentAttempt"> | string | null
@@ -437,6 +465,8 @@ export type PaymentAttemptCreateInput = {
   id?: string
   provider: string
   attemptNumber: number
+  amountMinor: number
+  currency: string
   status?: $Enums.PaymentAttemptStatus
   idempotencyKey: string
   requestFingerprint?: string | null
@@ -462,6 +492,8 @@ export type PaymentAttemptUncheckedCreateInput = {
   paymentId: string
   provider: string
   attemptNumber: number
+  amountMinor: number
+  currency: string
   status?: $Enums.PaymentAttemptStatus
   idempotencyKey: string
   requestFingerprint?: string | null
@@ -485,6 +517,8 @@ export type PaymentAttemptUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   attemptNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentAttemptStatusFieldUpdateOperationsInput | $Enums.PaymentAttemptStatus
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -510,6 +544,8 @@ export type PaymentAttemptUncheckedUpdateInput = {
   paymentId?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   attemptNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentAttemptStatusFieldUpdateOperationsInput | $Enums.PaymentAttemptStatus
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -534,6 +570,8 @@ export type PaymentAttemptCreateManyInput = {
   paymentId: string
   provider: string
   attemptNumber: number
+  amountMinor: number
+  currency: string
   status?: $Enums.PaymentAttemptStatus
   idempotencyKey: string
   requestFingerprint?: string | null
@@ -554,6 +592,8 @@ export type PaymentAttemptUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   attemptNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentAttemptStatusFieldUpdateOperationsInput | $Enums.PaymentAttemptStatus
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -575,6 +615,8 @@ export type PaymentAttemptUncheckedUpdateManyInput = {
   paymentId?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   attemptNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentAttemptStatusFieldUpdateOperationsInput | $Enums.PaymentAttemptStatus
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -626,6 +668,8 @@ export type PaymentAttemptCountOrderByAggregateInput = {
   paymentId?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   attemptNumber?: Prisma.SortOrder
+  amountMinor?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   requestFingerprint?: Prisma.SortOrder
@@ -644,6 +688,7 @@ export type PaymentAttemptCountOrderByAggregateInput = {
 
 export type PaymentAttemptAvgOrderByAggregateInput = {
   attemptNumber?: Prisma.SortOrder
+  amountMinor?: Prisma.SortOrder
 }
 
 export type PaymentAttemptMaxOrderByAggregateInput = {
@@ -651,6 +696,8 @@ export type PaymentAttemptMaxOrderByAggregateInput = {
   paymentId?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   attemptNumber?: Prisma.SortOrder
+  amountMinor?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   requestFingerprint?: Prisma.SortOrder
@@ -672,6 +719,8 @@ export type PaymentAttemptMinOrderByAggregateInput = {
   paymentId?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   attemptNumber?: Prisma.SortOrder
+  amountMinor?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
   idempotencyKey?: Prisma.SortOrder
   requestFingerprint?: Prisma.SortOrder
@@ -690,6 +739,7 @@ export type PaymentAttemptMinOrderByAggregateInput = {
 
 export type PaymentAttemptSumOrderByAggregateInput = {
   attemptNumber?: Prisma.SortOrder
+  amountMinor?: Prisma.SortOrder
 }
 
 export type PaymentAttemptNullableScalarRelationFilter = {
@@ -795,6 +845,8 @@ export type PaymentAttemptCreateWithoutPaymentInput = {
   id?: string
   provider: string
   attemptNumber: number
+  amountMinor: number
+  currency: string
   status?: $Enums.PaymentAttemptStatus
   idempotencyKey: string
   requestFingerprint?: string | null
@@ -818,6 +870,8 @@ export type PaymentAttemptUncheckedCreateWithoutPaymentInput = {
   id?: string
   provider: string
   attemptNumber: number
+  amountMinor: number
+  currency: string
   status?: $Enums.PaymentAttemptStatus
   idempotencyKey: string
   requestFingerprint?: string | null
@@ -871,6 +925,8 @@ export type PaymentAttemptScalarWhereInput = {
   paymentId?: Prisma.StringFilter<"PaymentAttempt"> | string
   provider?: Prisma.StringFilter<"PaymentAttempt"> | string
   attemptNumber?: Prisma.IntFilter<"PaymentAttempt"> | number
+  amountMinor?: Prisma.IntFilter<"PaymentAttempt"> | number
+  currency?: Prisma.StringFilter<"PaymentAttempt"> | string
   status?: Prisma.EnumPaymentAttemptStatusFilter<"PaymentAttempt"> | $Enums.PaymentAttemptStatus
   idempotencyKey?: Prisma.StringFilter<"PaymentAttempt"> | string
   requestFingerprint?: Prisma.StringNullableFilter<"PaymentAttempt"> | string | null
@@ -891,6 +947,8 @@ export type PaymentAttemptCreateWithoutTransactionsInput = {
   id?: string
   provider: string
   attemptNumber: number
+  amountMinor: number
+  currency: string
   status?: $Enums.PaymentAttemptStatus
   idempotencyKey: string
   requestFingerprint?: string | null
@@ -915,6 +973,8 @@ export type PaymentAttemptUncheckedCreateWithoutTransactionsInput = {
   paymentId: string
   provider: string
   attemptNumber: number
+  amountMinor: number
+  currency: string
   status?: $Enums.PaymentAttemptStatus
   idempotencyKey: string
   requestFingerprint?: string | null
@@ -953,6 +1013,8 @@ export type PaymentAttemptUpdateWithoutTransactionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   attemptNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentAttemptStatusFieldUpdateOperationsInput | $Enums.PaymentAttemptStatus
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -977,6 +1039,8 @@ export type PaymentAttemptUncheckedUpdateWithoutTransactionsInput = {
   paymentId?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   attemptNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentAttemptStatusFieldUpdateOperationsInput | $Enums.PaymentAttemptStatus
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -999,6 +1063,8 @@ export type PaymentAttemptCreateWithoutRefundsInput = {
   id?: string
   provider: string
   attemptNumber: number
+  amountMinor: number
+  currency: string
   status?: $Enums.PaymentAttemptStatus
   idempotencyKey: string
   requestFingerprint?: string | null
@@ -1023,6 +1089,8 @@ export type PaymentAttemptUncheckedCreateWithoutRefundsInput = {
   paymentId: string
   provider: string
   attemptNumber: number
+  amountMinor: number
+  currency: string
   status?: $Enums.PaymentAttemptStatus
   idempotencyKey: string
   requestFingerprint?: string | null
@@ -1061,6 +1129,8 @@ export type PaymentAttemptUpdateWithoutRefundsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   attemptNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentAttemptStatusFieldUpdateOperationsInput | $Enums.PaymentAttemptStatus
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1085,6 +1155,8 @@ export type PaymentAttemptUncheckedUpdateWithoutRefundsInput = {
   paymentId?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   attemptNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentAttemptStatusFieldUpdateOperationsInput | $Enums.PaymentAttemptStatus
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1107,6 +1179,8 @@ export type PaymentAttemptCreateWithoutEventsInput = {
   id?: string
   provider: string
   attemptNumber: number
+  amountMinor: number
+  currency: string
   status?: $Enums.PaymentAttemptStatus
   idempotencyKey: string
   requestFingerprint?: string | null
@@ -1131,6 +1205,8 @@ export type PaymentAttemptUncheckedCreateWithoutEventsInput = {
   paymentId: string
   provider: string
   attemptNumber: number
+  amountMinor: number
+  currency: string
   status?: $Enums.PaymentAttemptStatus
   idempotencyKey: string
   requestFingerprint?: string | null
@@ -1169,6 +1245,8 @@ export type PaymentAttemptUpdateWithoutEventsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   attemptNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentAttemptStatusFieldUpdateOperationsInput | $Enums.PaymentAttemptStatus
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1193,6 +1271,8 @@ export type PaymentAttemptUncheckedUpdateWithoutEventsInput = {
   paymentId?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   attemptNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentAttemptStatusFieldUpdateOperationsInput | $Enums.PaymentAttemptStatus
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1215,6 +1295,8 @@ export type PaymentAttemptCreateManyPaymentInput = {
   id?: string
   provider: string
   attemptNumber: number
+  amountMinor: number
+  currency: string
   status?: $Enums.PaymentAttemptStatus
   idempotencyKey: string
   requestFingerprint?: string | null
@@ -1235,6 +1317,8 @@ export type PaymentAttemptUpdateWithoutPaymentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   attemptNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentAttemptStatusFieldUpdateOperationsInput | $Enums.PaymentAttemptStatus
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1258,6 +1342,8 @@ export type PaymentAttemptUncheckedUpdateWithoutPaymentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   attemptNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentAttemptStatusFieldUpdateOperationsInput | $Enums.PaymentAttemptStatus
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1281,6 +1367,8 @@ export type PaymentAttemptUncheckedUpdateManyWithoutPaymentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.StringFieldUpdateOperationsInput | string
   attemptNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  amountMinor?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentAttemptStatusFieldUpdateOperationsInput | $Enums.PaymentAttemptStatus
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1351,6 +1439,8 @@ export type PaymentAttemptSelect<ExtArgs extends runtime.Types.Extensions.Intern
   paymentId?: boolean
   provider?: boolean
   attemptNumber?: boolean
+  amountMinor?: boolean
+  currency?: boolean
   status?: boolean
   idempotencyKey?: boolean
   requestFingerprint?: boolean
@@ -1377,6 +1467,8 @@ export type PaymentAttemptSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   paymentId?: boolean
   provider?: boolean
   attemptNumber?: boolean
+  amountMinor?: boolean
+  currency?: boolean
   status?: boolean
   idempotencyKey?: boolean
   requestFingerprint?: boolean
@@ -1399,6 +1491,8 @@ export type PaymentAttemptSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   paymentId?: boolean
   provider?: boolean
   attemptNumber?: boolean
+  amountMinor?: boolean
+  currency?: boolean
   status?: boolean
   idempotencyKey?: boolean
   requestFingerprint?: boolean
@@ -1421,6 +1515,8 @@ export type PaymentAttemptSelectScalar = {
   paymentId?: boolean
   provider?: boolean
   attemptNumber?: boolean
+  amountMinor?: boolean
+  currency?: boolean
   status?: boolean
   idempotencyKey?: boolean
   requestFingerprint?: boolean
@@ -1437,7 +1533,7 @@ export type PaymentAttemptSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PaymentAttemptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "paymentId" | "provider" | "attemptNumber" | "status" | "idempotencyKey" | "requestFingerprint" | "providerReference" | "providerCheckoutId" | "providerPaymentId" | "providerStatus" | "lastFailureCode" | "lastFailureMessage" | "expiresAt" | "initiatedAt" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["paymentAttempt"]>
+export type PaymentAttemptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "paymentId" | "provider" | "attemptNumber" | "amountMinor" | "currency" | "status" | "idempotencyKey" | "requestFingerprint" | "providerReference" | "providerCheckoutId" | "providerPaymentId" | "providerStatus" | "lastFailureCode" | "lastFailureMessage" | "expiresAt" | "initiatedAt" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["paymentAttempt"]>
 export type PaymentAttemptInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   payment?: boolean | Prisma.PaymentDefaultArgs<ExtArgs>
   transactions?: boolean | Prisma.PaymentAttempt$transactionsArgs<ExtArgs>
@@ -1465,6 +1561,8 @@ export type $PaymentAttemptPayload<ExtArgs extends runtime.Types.Extensions.Inte
     paymentId: string
     provider: string
     attemptNumber: number
+    amountMinor: number
+    currency: string
     status: $Enums.PaymentAttemptStatus
     idempotencyKey: string
     requestFingerprint: string | null
@@ -1910,6 +2008,8 @@ export interface PaymentAttemptFieldRefs {
   readonly paymentId: Prisma.FieldRef<"PaymentAttempt", 'String'>
   readonly provider: Prisma.FieldRef<"PaymentAttempt", 'String'>
   readonly attemptNumber: Prisma.FieldRef<"PaymentAttempt", 'Int'>
+  readonly amountMinor: Prisma.FieldRef<"PaymentAttempt", 'Int'>
+  readonly currency: Prisma.FieldRef<"PaymentAttempt", 'String'>
   readonly status: Prisma.FieldRef<"PaymentAttempt", 'PaymentAttemptStatus'>
   readonly idempotencyKey: Prisma.FieldRef<"PaymentAttempt", 'String'>
   readonly requestFingerprint: Prisma.FieldRef<"PaymentAttempt", 'String'>

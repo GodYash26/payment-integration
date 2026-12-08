@@ -1132,6 +1132,8 @@ export const PaymentAttemptScalarFieldEnum = {
   paymentId: 'paymentId',
   provider: 'provider',
   attemptNumber: 'attemptNumber',
+  amountMinor: 'amountMinor',
+  currency: 'currency',
   status: 'status',
   idempotencyKey: 'idempotencyKey',
   requestFingerprint: 'requestFingerprint',
