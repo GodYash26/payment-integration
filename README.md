@@ -41,8 +41,26 @@ pnpm exec prisma db push
 pnpm seed:products
 ```
 
-The active catalog is available from `GET /products` (the API listens on port
-`4001` by default).
+The active catalog is available from `GET /api/v1/products`, with product
+details at `GET /api/v1/products/:slug` (the API listens on port `4001` by
+default).
+
+Create a pending order with `POST /api/v1/orders` using product IDs and
+quantities; optional customer details are accepted. Prices and currency are
+read from active products in PostgreSQL, and item price snapshots are saved
+with the order. The current checkout calculation has no tax, discount, or
+shipping charge. Each request supports up to 50 distinct products and a
+quantity of 1–99 per product.
+
+```json
+{
+  "items": [{ "productId": "product-id", "quantity": 2 }],
+  "customerEmail": "traveler@example.com"
+}
+```
+
+Order retrieval is not exposed until ownership or guest-order access is
+implemented.
 
 ## Compile and run the project
 
