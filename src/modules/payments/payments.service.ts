@@ -209,7 +209,7 @@ export class PaymentsService {
                     // Create the overall payment obligation
                     // if this order does not have one already.
 
-                    const payment = await tx.payment.upsert({
+                    let payment = await tx.payment.upsert({
                         where: {
                             orderId_purpose_sequence: {
                                 orderId: order.id,
@@ -239,6 +239,15 @@ export class PaymentsService {
             WHERE "id" = ${payment.id}
             FOR UPDATE
           `;
+
+                    const lockedPayment = await tx.payment.findUnique({
+                        where: { id: payment.id },
+                    });
+                    if (!lockedPayment) {
+                        throw new NotFoundException(
+                            "Payment is no longer available",
+                        );
+                    }
 
                     // Check again after obtaining the lock.
                     // Another request might have created the attempt.
@@ -297,17 +306,11 @@ export class PaymentsService {
                     }
 
                     if (
-                        payment.amountMinor !== order.totalMinor ||
-                        payment.currency.toUpperCase() !== currency
+                        lockedPayment.amountMinor !== order.totalMinor ||
+                        lockedPayment.currency.toUpperCase() !== currency
                     ) {
                         throw new ConflictException(
                             "Existing payment amount does not match the order",
-                        );
-                    }
-
-                    if (payment.status !== "PENDING") {
-                        throw new ConflictException(
-                            "Payment is not available for another attempt",
                         );
                     }
 
@@ -339,6 +342,24 @@ export class PaymentsService {
                     if (activeAttempt) {
                         throw new ConflictException(
                             "An active payment attempt already exists. Reuse its Idempotency-Key.",
+                        );
+                    }
+
+                    if (
+                        lockedPayment.status === "FAILED" ||
+                        lockedPayment.status === "CANCELLED" ||
+                        lockedPayment.status === "EXPIRED"
+                    ) {
+                        payment = await tx.payment.update({
+                            where: { id: lockedPayment.id },
+                            data: {
+                                status: "PENDING",
+                                paidAt: null,
+                            },
+                        });
+                    } else if (lockedPayment.status !== "PENDING") {
+                        throw new ConflictException(
+                            "Payment is not available for another attempt",
                         );
                     }
 
@@ -494,76 +515,81 @@ export class PaymentsService {
         // 6. Create OR retrieve the Stripe Session
         // ----------------------------------------
 
-        let session: Awaited<
-            ReturnType<StripeProvider["retrieveCheckoutSession"]>
-        >;
+        const session = await this.prisma.$transaction(
+            async (tx) => {
+                await tx.$queryRaw<Array<{ id: string }>>`
+                    SELECT "id"
+                    FROM "PaymentAttempt"
+                    WHERE "id" = ${prepared.attempt.id}
+                    FOR UPDATE
+                `;
 
-        try {
-            if (prepared.attempt.providerCheckoutId) {
-                // A previous request already created the Session.
-                // Retrieve the existing Session instead of creating another.
-
-                session =
-                    await this.stripeProvider.retrieveCheckoutSession(
-                        prepared.attempt.providerCheckoutId,
+                const lockedAttempt =
+                    await tx.paymentAttempt.findUnique({
+                        where: { id: prepared.attempt.id },
+                    });
+                if (!lockedAttempt) {
+                    throw new NotFoundException(
+                        "Payment attempt is no longer available",
                     );
-            } else {
-                session =
-                    await this.stripeProvider.createCheckoutSession(
-                        checkoutParams,
-                        stripeIdempotencyKey,
+                }
+
+                let session: Awaited<
+                    ReturnType<StripeProvider["retrieveCheckoutSession"]>
+                >;
+                try {
+                    session = lockedAttempt.providerCheckoutId
+                        ? await this.stripeProvider.retrieveCheckoutSession(
+                              lockedAttempt.providerCheckoutId,
+                          )
+                        : await this.stripeProvider.createCheckoutSession(
+                              checkoutParams,
+                              stripeIdempotencyKey,
+                          );
+                } catch (error) {
+                    this.logger.error(
+                        "Stripe Checkout Session request failed",
+                        error instanceof Error ? error.stack : undefined,
                     );
-            }
-        } catch (error) {
-            this.logger.error(
-                "Stripe Checkout Session request failed",
-                error instanceof Error ? error.stack : undefined,
-            );
 
-            // Retain the internal attempt.
-            // Retry with the SAME client Idempotency-Key.
+                    // The persisted attempt survives this transaction rollback.
+                    // Retrying the same key reuses its Stripe idempotency key.
+                    throw new BadGatewayException(
+                        "Stripe checkout could not be completed. Retry with the same Idempotency-Key.",
+                    );
+                }
 
-            throw new BadGatewayException(
-                "Stripe checkout could not be completed. Retry with the same Idempotency-Key.",
-            );
-        }
+                const paymentIntentId =
+                    typeof session.payment_intent === "string"
+                        ? session.payment_intent
+                        : session.payment_intent?.id ?? null;
 
-        // ----------------------------------------
-        // 7. Save Stripe provider references
-        // ----------------------------------------
+                await tx.paymentAttempt.updateMany({
+                    where: {
+                        id: lockedAttempt.id,
+                        status: {
+                            in: ["CREATED", "INITIATED", "UNKNOWN"],
+                        },
+                    },
+                    data: {
+                        status: "INITIATED",
+                        providerCheckoutId: session.id,
+                        providerPaymentId: paymentIntentId,
+                        providerStatus: session.status,
+                        initiatedAt: lockedAttempt.initiatedAt ?? new Date(),
+                        expiresAt: session.expires_at
+                            ? new Date(session.expires_at * 1000)
+                            : null,
+                    },
+                });
 
-        const paymentIntentId =
-            typeof session.payment_intent === "string"
-                ? session.payment_intent
-                : session.payment_intent?.id ?? null;
-
-        // Don't overwrite terminal states if a webhook
-        // has already updated this attempt concurrently.
-
-        await this.prisma.paymentAttempt.updateMany({
-            where: {
-                id: prepared.attempt.id,
-
-                status: {
-                    in: ["CREATED", "INITIATED", "UNKNOWN"],
-                },
+                return session;
             },
-
-            data: {
-                status: "INITIATED",
-
-                providerCheckoutId: session.id,
-                providerPaymentId: paymentIntentId,
-                providerStatus: session.status,
-
-                initiatedAt:
-                    prepared.attempt.initiatedAt ?? new Date(),
-
-                expiresAt: session.expires_at
-                    ? new Date(session.expires_at * 1000)
-                    : null,
+            {
+                maxWait: 5000,
+                timeout: 90_000,
             },
-        });
+        );
 
         const savedAttempt =
             await this.prisma.paymentAttempt.findUniqueOrThrow({
@@ -598,4 +624,5 @@ export class PaymentsService {
             idempotentReplay: prepared.reused,
         };
     }
+
 }

@@ -12,11 +12,19 @@ import { OrdersModule } from './modules/orders/orders.module.js';
 import { ProductsModule } from './modules/products/products.module.js';
 import { PaymentsModule } from './modules/payments/payments.module.js';
 import { StripeModule } from './modules/payments/providers/stripe/stripe.module.js';
+import { WebhooksModule } from './modules/payments/webhooks/webhooks.module.js';
 let AppModule = class AppModule {
 };
 AppModule = __decorate([
     Module({
-        imports: [PrismaModule, ProductsModule, OrdersModule, StripeModule, PaymentsModule],
+        imports: [
+            PrismaModule,
+            ProductsModule,
+            OrdersModule,
+            StripeModule,
+            PaymentsModule,
+            WebhooksModule,
+        ],
         controllers: [AppController],
         providers: [AppService],
     })

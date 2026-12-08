@@ -62,6 +62,14 @@ quantity of 1–99 per product.
 Order retrieval is not exposed until ownership or guest-order access is
 implemented.
 
+Stripe Checkout sessions are created with
+`POST /api/v1/payments/stripe/orders/:orderId/checkout-session` and require an
+`Idempotency-Key` header. Configure `STRIPE_SECRET_KEY` with a Stripe test
+secret key and `STRIPE_WEBHOOK_SECRET` with the signing secret for the webhook
+endpoint `POST /api/v1/webhooks/stripe`. For local testing, Stripe CLI can
+forward events to `http://localhost:4000/api/v1/webhooks/stripe`; use the
+`whsec_...` value printed by `stripe listen` as `STRIPE_WEBHOOK_SECRET`.
+
 ## Compile and run the project
 
 ```bash

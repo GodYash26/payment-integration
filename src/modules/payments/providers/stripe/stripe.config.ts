@@ -11,3 +11,15 @@ export function getStripeSecretKey(): string {
 
     return stripeSecretKey;
 }
+
+export function getStripeWebhookSecret(): string {
+    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET?.trim();
+    if (!webhookSecret) {
+        throw new Error("STRIPE_WEBHOOK_SECRET is not set");
+    }
+    if (!webhookSecret.startsWith("whsec_")) {
+        throw new Error("STRIPE_WEBHOOK_SECRET is invalid");
+    }
+
+    return webhookSecret;
+}
