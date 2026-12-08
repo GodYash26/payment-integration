@@ -5,4 +5,66 @@ export const OrderStatus = {
     EXPIRED: 'EXPIRED',
     FULFILLED: 'FULFILLED'
 };
+export const PaymentPurpose = {
+    ORDER_TOTAL: 'ORDER_TOTAL',
+    DEPOSIT: 'DEPOSIT',
+    BALANCE: 'BALANCE',
+    ADJUSTMENT: 'ADJUSTMENT'
+};
+export const PaymentStatus = {
+    PENDING: 'PENDING',
+    PROCESSING: 'PROCESSING',
+    AUTHORIZED: 'AUTHORIZED',
+    SUCCEEDED: 'SUCCEEDED',
+    PARTIALLY_REFUNDED: 'PARTIALLY_REFUNDED',
+    REFUNDED: 'REFUNDED',
+    FAILED: 'FAILED',
+    CANCELLED: 'CANCELLED',
+    EXPIRED: 'EXPIRED'
+};
+export const PaymentAttemptStatus = {
+    CREATED: 'CREATED',
+    INITIATED: 'INITIATED',
+    REQUIRES_ACTION: 'REQUIRES_ACTION',
+    PROCESSING: 'PROCESSING',
+    AUTHORIZED: 'AUTHORIZED',
+    SUCCEEDED: 'SUCCEEDED',
+    FAILED: 'FAILED',
+    CANCELLED: 'CANCELLED',
+    EXPIRED: 'EXPIRED',
+    UNKNOWN: 'UNKNOWN'
+};
+export const PaymentTransactionType = {
+    PAYMENT: 'PAYMENT',
+    AUTHORIZATION: 'AUTHORIZATION',
+    CAPTURE: 'CAPTURE',
+    VOID: 'VOID',
+    REFUND: 'REFUND',
+    REVERSAL: 'REVERSAL',
+    CHARGEBACK: 'CHARGEBACK'
+};
+export const PaymentTransactionStatus = {
+    PENDING: 'PENDING',
+    SUCCEEDED: 'SUCCEEDED',
+    FAILED: 'FAILED'
+};
+export const RefundStatus = {
+    PENDING: 'PENDING',
+    PROCESSING: 'PROCESSING',
+    SUCCEEDED: 'SUCCEEDED',
+    FAILED: 'FAILED',
+    CANCELLED: 'CANCELLED'
+};
+export const ProviderEventSource = {
+    WEBHOOK: 'WEBHOOK',
+    RETURN_CALLBACK: 'RETURN_CALLBACK',
+    STATUS_CHECK: 'STATUS_CHECK'
+};
+export const ProviderEventStatus = {
+    RECEIVED: 'RECEIVED',
+    PROCESSING: 'PROCESSING',
+    PROCESSED: 'PROCESSED',
+    FAILED: 'FAILED',
+    IGNORED: 'IGNORED'
+};
 //# sourceMappingURL=enums.js.map

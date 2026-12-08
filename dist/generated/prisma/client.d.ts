@@ -9,3 +9,8 @@ export { Prisma };
 export type Product = Prisma.ProductModel;
 export type Order = Prisma.OrderModel;
 export type OrderItem = Prisma.OrderItemModel;
+export type Payment = Prisma.PaymentModel;
+export type PaymentAttempt = Prisma.PaymentAttemptModel;
+export type PaymentTransaction = Prisma.PaymentTransactionModel;
+export type Refund = Prisma.RefundModel;
+export type PaymentProviderEvent = Prisma.PaymentProviderEventModel;

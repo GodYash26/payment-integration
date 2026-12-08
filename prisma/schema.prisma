@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -17,53 +16,55 @@ enum OrderStatus {
 }
 
 model Product {
-  id          String   @id @default(cuid())
-  sku         String?  @unique
-  slug        String   @unique
+  id   String  @id @default(cuid())
+  sku  String? @unique
+  slug String  @unique
 
   name        String
-  description String?  @db.Text
+  description String? @db.Text
   category    String?
 
-  priceMinor  Int
-  currency    String   @default("USD") @db.VarChar(3)
+  priceMinor Int
+  currency   String @default("USD") @db.VarChar(3)
 
-  imageUrl    String?
-  imageAlt    String?
+  imageUrl String?
+  imageAlt String?
 
-  isActive    Boolean  @default(true)
-  sortOrder   Int      @default(0)
+  isActive  Boolean @default(true)
+  sortOrder Int     @default(0)
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  orderItems  OrderItem[]
+  orderItems OrderItem[]
 
   @@index([isActive, sortOrder])
   @@index([category])
 }
 
 model Order {
-  id             String      @id @default(cuid())
-  orderNumber    String      @unique
+  id          String @id @default(cuid())
+  orderNumber String @unique
 
-  customerName   String?
-  customerEmail  String?
+  customerName  String?
+  customerEmail String?
 
-  currency       String      @db.VarChar(3)
+  currency String @db.VarChar(3)
 
-  subtotalMinor  Int
-  discountMinor  Int         @default(0)
-  taxMinor       Int         @default(0)
-  shippingMinor  Int         @default(0)
-  totalMinor     Int
+  subtotalMinor Int
+  discountMinor Int @default(0)
+  taxMinor      Int @default(0)
+  shippingMinor Int @default(0)
+  totalMinor    Int
 
-  status         OrderStatus @default(PENDING_PAYMENT)
+  status OrderStatus @default(PENDING_PAYMENT)
 
-  items          OrderItem[]
+  items OrderItem[]
 
-  createdAt      DateTime    @default(now())
-  updatedAt      DateTime    @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  payments Payment[]
 
   @@index([status, createdAt])
   @@index([customerEmail])
@@ -71,25 +72,275 @@ model Order {
 }
 
 model OrderItem {
-  id              String   @id @default(cuid())
+  id String @id @default(cuid())
 
-  orderId         String
-  productId       String?
+  orderId   String
+  productId String?
 
   productName     String
   productSku      String?
   productImageUrl String?
 
-  unitPriceMinor  Int
-  quantity        Int
-  lineTotalMinor  Int
+  unitPriceMinor Int
+  quantity       Int
+  lineTotalMinor Int
 
-  createdAt       DateTime @default(now())
+  createdAt DateTime @default(now())
 
-  order           Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
 
-  product         Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
 
   @@index([orderId])
   @@index([productId])
+}
+
+enum PaymentPurpose {
+  ORDER_TOTAL
+  DEPOSIT
+  BALANCE
+  ADJUSTMENT
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  AUTHORIZED
+  SUCCEEDED
+  PARTIALLY_REFUNDED
+  REFUNDED
+  FAILED
+  CANCELLED
+  EXPIRED
+}
+
+enum PaymentAttemptStatus {
+  CREATED
+  INITIATED
+  REQUIRES_ACTION
+  PROCESSING
+  AUTHORIZED
+  SUCCEEDED
+  FAILED
+  CANCELLED
+  EXPIRED
+  UNKNOWN
+}
+
+enum PaymentTransactionType {
+  PAYMENT
+  AUTHORIZATION
+  CAPTURE
+  VOID
+  REFUND
+  REVERSAL
+  CHARGEBACK
+}
+
+enum PaymentTransactionStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+}
+
+enum RefundStatus {
+  PENDING
+  PROCESSING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+}
+
+enum ProviderEventSource {
+  WEBHOOK
+  RETURN_CALLBACK
+  STATUS_CHECK
+}
+
+enum ProviderEventStatus {
+  RECEIVED
+  PROCESSING
+  PROCESSED
+  FAILED
+  IGNORED
+}
+
+model Payment {
+  id String @id @default(cuid())
+
+  orderId  String
+  purpose  PaymentPurpose @default(ORDER_TOTAL)
+  sequence Int            @default(1)
+
+  amountMinor Int
+  currency    String @db.VarChar(3)
+
+  status PaymentStatus @default(PENDING)
+
+  idempotencyKey String? @unique @db.VarChar(255)
+
+  paidAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  attempts     PaymentAttempt[]
+  transactions PaymentTransaction[]
+  refunds      Refund[]
+  events       PaymentProviderEvent[]
+
+  @@unique([orderId, purpose, sequence])
+  @@index([orderId, status])
+  @@index([status, createdAt])
+}
+
+model PaymentAttempt {
+  id String @id @default(cuid())
+
+  paymentId String
+
+  provider      String @db.VarChar(24)
+  attemptNumber Int
+
+  status PaymentAttemptStatus @default(CREATED)
+
+  idempotencyKey     String  @unique @db.VarChar(255)
+  requestFingerprint String? @db.VarChar(64)
+
+  providerReference  String? @db.VarChar(191)
+  providerCheckoutId String? @db.VarChar(191)
+  providerPaymentId  String? @db.VarChar(191)
+  providerStatus     String? @db.VarChar(64)
+
+  lastFailureCode    String? @db.VarChar(100)
+  lastFailureMessage String? @db.Text
+
+  expiresAt   DateTime?
+  initiatedAt DateTime?
+  completedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  payment Payment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+
+  transactions PaymentTransaction[]
+  refunds      Refund[]
+  events       PaymentProviderEvent[]
+
+  @@unique([paymentId, attemptNumber])
+  @@unique([provider, providerReference])
+  @@unique([provider, providerCheckoutId])
+  @@unique([provider, providerPaymentId])
+  @@index([paymentId, status])
+  @@index([provider, status])
+}
+
+model PaymentTransaction {
+  id String @id @default(cuid())
+
+  paymentId String
+  attemptId String?
+
+  provider String @db.VarChar(24)
+
+  type   PaymentTransactionType
+  status PaymentTransactionStatus @default(PENDING)
+
+  amountMinor Int
+  currency    String @db.VarChar(3)
+
+  providerOperationId String? @db.VarChar(191)
+  providerStatus      String? @db.VarChar(64)
+
+  idempotencyKey String? @unique @db.VarChar(255)
+
+  occurredAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  payment Payment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+
+  attempt PaymentAttempt? @relation(fields: [attemptId], references: [id], onDelete: SetNull)
+
+  refund Refund?
+
+  @@unique([provider, providerOperationId])
+  @@index([paymentId, type])
+  @@index([attemptId])
+}
+
+model Refund {
+  id String @id @default(cuid())
+
+  paymentId     String
+  attemptId     String?
+  transactionId String? @unique
+
+  provider         String  @db.VarChar(24)
+  providerRefundId String? @db.VarChar(191)
+
+  amountMinor Int
+  currency    String @db.VarChar(3)
+
+  status RefundStatus @default(PENDING)
+
+  idempotencyKey String @unique @db.VarChar(255)
+
+  reason String? @db.VarChar(500)
+
+  failureCode    String? @db.VarChar(100)
+  failureMessage String? @db.Text
+
+  requestedAt DateTime  @default(now())
+  completedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  payment Payment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+
+  attempt PaymentAttempt? @relation(fields: [attemptId], references: [id], onDelete: SetNull)
+
+  transaction PaymentTransaction? @relation(fields: [transactionId], references: [id], onDelete: SetNull)
+
+  @@unique([provider, providerRefundId])
+  @@index([paymentId, status])
+  @@index([status, createdAt])
+}
+
+model PaymentProviderEvent {
+  id String @id @default(cuid())
+
+  provider String              @db.VarChar(24)
+  source   ProviderEventSource
+
+  externalEventId String? @db.VarChar(191)
+  dedupeKey       String  @db.VarChar(191)
+
+  eventType String @db.VarChar(128)
+
+  paymentId String?
+  attemptId String?
+
+  status ProviderEventStatus @default(RECEIVED)
+
+  payload Json?
+
+  processingAttempts Int     @default(0)
+  lastError          String? @db.Text
+
+  receivedAt  DateTime  @default(now())
+  processedAt DateTime?
+
+  payment Payment? @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+
+  attempt PaymentAttempt? @relation(fields: [attemptId], references: [id], onDelete: SetNull)
+
+  @@unique([provider, dedupeKey])
+  @@index([provider, externalEventId])
+  @@index([status, receivedAt])
+  @@index([paymentId])
+  @@index([attemptId])
 }

@@ -18,3 +18,97 @@ export const OrderStatus = {
 } as const
 
 export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
+
+
+export const PaymentPurpose = {
+  ORDER_TOTAL: 'ORDER_TOTAL',
+  DEPOSIT: 'DEPOSIT',
+  BALANCE: 'BALANCE',
+  ADJUSTMENT: 'ADJUSTMENT'
+} as const
+
+export type PaymentPurpose = (typeof PaymentPurpose)[keyof typeof PaymentPurpose]
+
+
+export const PaymentStatus = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  AUTHORIZED: 'AUTHORIZED',
+  SUCCEEDED: 'SUCCEEDED',
+  PARTIALLY_REFUNDED: 'PARTIALLY_REFUNDED',
+  REFUNDED: 'REFUNDED',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
+
+
+export const PaymentAttemptStatus = {
+  CREATED: 'CREATED',
+  INITIATED: 'INITIATED',
+  REQUIRES_ACTION: 'REQUIRES_ACTION',
+  PROCESSING: 'PROCESSING',
+  AUTHORIZED: 'AUTHORIZED',
+  SUCCEEDED: 'SUCCEEDED',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED',
+  EXPIRED: 'EXPIRED',
+  UNKNOWN: 'UNKNOWN'
+} as const
+
+export type PaymentAttemptStatus = (typeof PaymentAttemptStatus)[keyof typeof PaymentAttemptStatus]
+
+
+export const PaymentTransactionType = {
+  PAYMENT: 'PAYMENT',
+  AUTHORIZATION: 'AUTHORIZATION',
+  CAPTURE: 'CAPTURE',
+  VOID: 'VOID',
+  REFUND: 'REFUND',
+  REVERSAL: 'REVERSAL',
+  CHARGEBACK: 'CHARGEBACK'
+} as const
+
+export type PaymentTransactionType = (typeof PaymentTransactionType)[keyof typeof PaymentTransactionType]
+
+
+export const PaymentTransactionStatus = {
+  PENDING: 'PENDING',
+  SUCCEEDED: 'SUCCEEDED',
+  FAILED: 'FAILED'
+} as const
+
+export type PaymentTransactionStatus = (typeof PaymentTransactionStatus)[keyof typeof PaymentTransactionStatus]
+
+
+export const RefundStatus = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  SUCCEEDED: 'SUCCEEDED',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type RefundStatus = (typeof RefundStatus)[keyof typeof RefundStatus]
+
+
+export const ProviderEventSource = {
+  WEBHOOK: 'WEBHOOK',
+  RETURN_CALLBACK: 'RETURN_CALLBACK',
+  STATUS_CHECK: 'STATUS_CHECK'
+} as const
+
+export type ProviderEventSource = (typeof ProviderEventSource)[keyof typeof ProviderEventSource]
+
+
+export const ProviderEventStatus = {
+  RECEIVED: 'RECEIVED',
+  PROCESSING: 'PROCESSING',
+  PROCESSED: 'PROCESSED',
+  FAILED: 'FAILED',
+  IGNORED: 'IGNORED'
+} as const
+
+export type ProviderEventStatus = (typeof ProviderEventStatus)[keyof typeof ProviderEventStatus]

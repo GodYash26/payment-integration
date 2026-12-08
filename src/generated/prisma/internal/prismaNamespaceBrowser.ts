@@ -53,7 +53,12 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Product: 'Product',
   Order: 'Order',
-  OrderItem: 'OrderItem'
+  OrderItem: 'OrderItem',
+  Payment: 'Payment',
+  PaymentAttempt: 'PaymentAttempt',
+  PaymentTransaction: 'PaymentTransaction',
+  Refund: 'Refund',
+  PaymentProviderEvent: 'PaymentProviderEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -127,12 +132,123 @@ export const OrderItemScalarFieldEnum = {
 export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
 
 
+export const PaymentScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  purpose: 'purpose',
+  sequence: 'sequence',
+  amountMinor: 'amountMinor',
+  currency: 'currency',
+  status: 'status',
+  idempotencyKey: 'idempotencyKey',
+  paidAt: 'paidAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
+
+
+export const PaymentAttemptScalarFieldEnum = {
+  id: 'id',
+  paymentId: 'paymentId',
+  provider: 'provider',
+  attemptNumber: 'attemptNumber',
+  status: 'status',
+  idempotencyKey: 'idempotencyKey',
+  requestFingerprint: 'requestFingerprint',
+  providerReference: 'providerReference',
+  providerCheckoutId: 'providerCheckoutId',
+  providerPaymentId: 'providerPaymentId',
+  providerStatus: 'providerStatus',
+  lastFailureCode: 'lastFailureCode',
+  lastFailureMessage: 'lastFailureMessage',
+  expiresAt: 'expiresAt',
+  initiatedAt: 'initiatedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentAttemptScalarFieldEnum = (typeof PaymentAttemptScalarFieldEnum)[keyof typeof PaymentAttemptScalarFieldEnum]
+
+
+export const PaymentTransactionScalarFieldEnum = {
+  id: 'id',
+  paymentId: 'paymentId',
+  attemptId: 'attemptId',
+  provider: 'provider',
+  type: 'type',
+  status: 'status',
+  amountMinor: 'amountMinor',
+  currency: 'currency',
+  providerOperationId: 'providerOperationId',
+  providerStatus: 'providerStatus',
+  idempotencyKey: 'idempotencyKey',
+  occurredAt: 'occurredAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PaymentTransactionScalarFieldEnum = (typeof PaymentTransactionScalarFieldEnum)[keyof typeof PaymentTransactionScalarFieldEnum]
+
+
+export const RefundScalarFieldEnum = {
+  id: 'id',
+  paymentId: 'paymentId',
+  attemptId: 'attemptId',
+  transactionId: 'transactionId',
+  provider: 'provider',
+  providerRefundId: 'providerRefundId',
+  amountMinor: 'amountMinor',
+  currency: 'currency',
+  status: 'status',
+  idempotencyKey: 'idempotencyKey',
+  reason: 'reason',
+  failureCode: 'failureCode',
+  failureMessage: 'failureMessage',
+  requestedAt: 'requestedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RefundScalarFieldEnum = (typeof RefundScalarFieldEnum)[keyof typeof RefundScalarFieldEnum]
+
+
+export const PaymentProviderEventScalarFieldEnum = {
+  id: 'id',
+  provider: 'provider',
+  source: 'source',
+  externalEventId: 'externalEventId',
+  dedupeKey: 'dedupeKey',
+  eventType: 'eventType',
+  paymentId: 'paymentId',
+  attemptId: 'attemptId',
+  status: 'status',
+  payload: 'payload',
+  processingAttempts: 'processingAttempts',
+  lastError: 'lastError',
+  receivedAt: 'receivedAt',
+  processedAt: 'processedAt'
+} as const
+
+export type PaymentProviderEventScalarFieldEnum = (typeof PaymentProviderEventScalarFieldEnum)[keyof typeof PaymentProviderEventScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -149,4 +265,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

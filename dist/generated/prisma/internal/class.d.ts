@@ -39,5 +39,20 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
     get orderItem(): Prisma.OrderItemDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;
+    get payment(): Prisma.PaymentDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    get paymentAttempt(): Prisma.PaymentAttemptDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    get paymentTransaction(): Prisma.PaymentTransactionDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    get refund(): Prisma.RefundDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    get paymentProviderEvent(): Prisma.PaymentProviderEventDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
 }
 export declare function getPrismaClientClass(): PrismaClientConstructor;

@@ -26,7 +26,12 @@ export const AnyNull = runtime.AnyNull;
 export const ModelName = {
     Product: 'Product',
     Order: 'Order',
-    OrderItem: 'OrderItem'
+    OrderItem: 'OrderItem',
+    Payment: 'Payment',
+    PaymentAttempt: 'PaymentAttempt',
+    PaymentTransaction: 'PaymentTransaction',
+    Refund: 'Refund',
+    PaymentProviderEvent: 'PaymentProviderEvent'
 };
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
     ReadUncommitted: 'ReadUncommitted',
@@ -77,9 +82,96 @@ export const OrderItemScalarFieldEnum = {
     lineTotalMinor: 'lineTotalMinor',
     createdAt: 'createdAt'
 };
+export const PaymentScalarFieldEnum = {
+    id: 'id',
+    orderId: 'orderId',
+    purpose: 'purpose',
+    sequence: 'sequence',
+    amountMinor: 'amountMinor',
+    currency: 'currency',
+    status: 'status',
+    idempotencyKey: 'idempotencyKey',
+    paidAt: 'paidAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+export const PaymentAttemptScalarFieldEnum = {
+    id: 'id',
+    paymentId: 'paymentId',
+    provider: 'provider',
+    attemptNumber: 'attemptNumber',
+    status: 'status',
+    idempotencyKey: 'idempotencyKey',
+    requestFingerprint: 'requestFingerprint',
+    providerReference: 'providerReference',
+    providerCheckoutId: 'providerCheckoutId',
+    providerPaymentId: 'providerPaymentId',
+    providerStatus: 'providerStatus',
+    lastFailureCode: 'lastFailureCode',
+    lastFailureMessage: 'lastFailureMessage',
+    expiresAt: 'expiresAt',
+    initiatedAt: 'initiatedAt',
+    completedAt: 'completedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+export const PaymentTransactionScalarFieldEnum = {
+    id: 'id',
+    paymentId: 'paymentId',
+    attemptId: 'attemptId',
+    provider: 'provider',
+    type: 'type',
+    status: 'status',
+    amountMinor: 'amountMinor',
+    currency: 'currency',
+    providerOperationId: 'providerOperationId',
+    providerStatus: 'providerStatus',
+    idempotencyKey: 'idempotencyKey',
+    occurredAt: 'occurredAt',
+    createdAt: 'createdAt'
+};
+export const RefundScalarFieldEnum = {
+    id: 'id',
+    paymentId: 'paymentId',
+    attemptId: 'attemptId',
+    transactionId: 'transactionId',
+    provider: 'provider',
+    providerRefundId: 'providerRefundId',
+    amountMinor: 'amountMinor',
+    currency: 'currency',
+    status: 'status',
+    idempotencyKey: 'idempotencyKey',
+    reason: 'reason',
+    failureCode: 'failureCode',
+    failureMessage: 'failureMessage',
+    requestedAt: 'requestedAt',
+    completedAt: 'completedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+export const PaymentProviderEventScalarFieldEnum = {
+    id: 'id',
+    provider: 'provider',
+    source: 'source',
+    externalEventId: 'externalEventId',
+    dedupeKey: 'dedupeKey',
+    eventType: 'eventType',
+    paymentId: 'paymentId',
+    attemptId: 'attemptId',
+    status: 'status',
+    payload: 'payload',
+    processingAttempts: 'processingAttempts',
+    lastError: 'lastError',
+    receivedAt: 'receivedAt',
+    processedAt: 'processedAt'
+};
 export const SortOrder = {
     asc: 'asc',
     desc: 'desc'
+};
+export const NullableJsonNullValueInput = {
+    DbNull: DbNull,
+    JsonNull: JsonNull
 };
 export const QueryMode = {
     default: 'default',
@@ -88,6 +180,11 @@ export const QueryMode = {
 export const NullsOrder = {
     first: 'first',
     last: 'last'
+};
+export const JsonNullValueFilter = {
+    DbNull: DbNull,
+    JsonNull: JsonNull,
+    AnyNull: AnyNull
 };
 export const defineExtension = runtime.Extensions.defineExtension;
 //# sourceMappingURL=prismaNamespace.js.map

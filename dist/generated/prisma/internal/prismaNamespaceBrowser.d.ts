@@ -14,6 +14,11 @@ export declare const ModelName: {
     readonly Product: "Product";
     readonly Order: "Order";
     readonly OrderItem: "OrderItem";
+    readonly Payment: "Payment";
+    readonly PaymentAttempt: "PaymentAttempt";
+    readonly PaymentTransaction: "PaymentTransaction";
+    readonly Refund: "Refund";
+    readonly PaymentProviderEvent: "PaymentProviderEvent";
 };
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
 export declare const TransactionIsolationLevel: {
@@ -69,11 +74,104 @@ export declare const OrderItemScalarFieldEnum: {
     readonly createdAt: "createdAt";
 };
 export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum];
+export declare const PaymentScalarFieldEnum: {
+    readonly id: "id";
+    readonly orderId: "orderId";
+    readonly purpose: "purpose";
+    readonly sequence: "sequence";
+    readonly amountMinor: "amountMinor";
+    readonly currency: "currency";
+    readonly status: "status";
+    readonly idempotencyKey: "idempotencyKey";
+    readonly paidAt: "paidAt";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+};
+export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum];
+export declare const PaymentAttemptScalarFieldEnum: {
+    readonly id: "id";
+    readonly paymentId: "paymentId";
+    readonly provider: "provider";
+    readonly attemptNumber: "attemptNumber";
+    readonly status: "status";
+    readonly idempotencyKey: "idempotencyKey";
+    readonly requestFingerprint: "requestFingerprint";
+    readonly providerReference: "providerReference";
+    readonly providerCheckoutId: "providerCheckoutId";
+    readonly providerPaymentId: "providerPaymentId";
+    readonly providerStatus: "providerStatus";
+    readonly lastFailureCode: "lastFailureCode";
+    readonly lastFailureMessage: "lastFailureMessage";
+    readonly expiresAt: "expiresAt";
+    readonly initiatedAt: "initiatedAt";
+    readonly completedAt: "completedAt";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+};
+export type PaymentAttemptScalarFieldEnum = (typeof PaymentAttemptScalarFieldEnum)[keyof typeof PaymentAttemptScalarFieldEnum];
+export declare const PaymentTransactionScalarFieldEnum: {
+    readonly id: "id";
+    readonly paymentId: "paymentId";
+    readonly attemptId: "attemptId";
+    readonly provider: "provider";
+    readonly type: "type";
+    readonly status: "status";
+    readonly amountMinor: "amountMinor";
+    readonly currency: "currency";
+    readonly providerOperationId: "providerOperationId";
+    readonly providerStatus: "providerStatus";
+    readonly idempotencyKey: "idempotencyKey";
+    readonly occurredAt: "occurredAt";
+    readonly createdAt: "createdAt";
+};
+export type PaymentTransactionScalarFieldEnum = (typeof PaymentTransactionScalarFieldEnum)[keyof typeof PaymentTransactionScalarFieldEnum];
+export declare const RefundScalarFieldEnum: {
+    readonly id: "id";
+    readonly paymentId: "paymentId";
+    readonly attemptId: "attemptId";
+    readonly transactionId: "transactionId";
+    readonly provider: "provider";
+    readonly providerRefundId: "providerRefundId";
+    readonly amountMinor: "amountMinor";
+    readonly currency: "currency";
+    readonly status: "status";
+    readonly idempotencyKey: "idempotencyKey";
+    readonly reason: "reason";
+    readonly failureCode: "failureCode";
+    readonly failureMessage: "failureMessage";
+    readonly requestedAt: "requestedAt";
+    readonly completedAt: "completedAt";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+};
+export type RefundScalarFieldEnum = (typeof RefundScalarFieldEnum)[keyof typeof RefundScalarFieldEnum];
+export declare const PaymentProviderEventScalarFieldEnum: {
+    readonly id: "id";
+    readonly provider: "provider";
+    readonly source: "source";
+    readonly externalEventId: "externalEventId";
+    readonly dedupeKey: "dedupeKey";
+    readonly eventType: "eventType";
+    readonly paymentId: "paymentId";
+    readonly attemptId: "attemptId";
+    readonly status: "status";
+    readonly payload: "payload";
+    readonly processingAttempts: "processingAttempts";
+    readonly lastError: "lastError";
+    readonly receivedAt: "receivedAt";
+    readonly processedAt: "processedAt";
+};
+export type PaymentProviderEventScalarFieldEnum = (typeof PaymentProviderEventScalarFieldEnum)[keyof typeof PaymentProviderEventScalarFieldEnum];
 export declare const SortOrder: {
     readonly asc: "asc";
     readonly desc: "desc";
 };
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder];
+export declare const NullableJsonNullValueInput: {
+    readonly DbNull: import("@prisma/client/runtime/client").DbNullClass;
+    readonly JsonNull: import("@prisma/client/runtime/client").JsonNullClass;
+};
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput];
 export declare const QueryMode: {
     readonly default: "default";
     readonly insensitive: "insensitive";
@@ -84,3 +182,9 @@ export declare const NullsOrder: {
     readonly last: "last";
 };
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder];
+export declare const JsonNullValueFilter: {
+    readonly DbNull: import("@prisma/client/runtime/client").DbNullClass;
+    readonly JsonNull: import("@prisma/client/runtime/client").JsonNullClass;
+    readonly AnyNull: import("@prisma/client/runtime/client").AnyNullClass;
+};
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter];
